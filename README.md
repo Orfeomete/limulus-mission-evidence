@@ -6,7 +6,7 @@ The manuscript examines how temporal downsampling of multi-aircraft eVTOL simula
 
 ## Contents
 
-The seven files in `supplements/` are byte-identical to the supplementary material submitted with the manuscript. Their SHA-256 digests are listed in `SHA256SUMS.txt` and match the digests printed in the manuscript.
+The seven files in `supplements/` are byte-identical to the supplementary material submitted with manuscript revision R12. Their SHA-256 digests are listed in `SHA256SUMS.txt` and match the digests printed in the manuscript. `CHANGELOG.md` lists the changes from version 1.0.0.
 
 | Supplementary Material | File | Contents |
 |---|---|---|
@@ -54,6 +54,8 @@ Supplementary Material 7, from its extraction directory:
 ```text
 python -B test_transport.py
 ```
+
+Readers with authorised access to the original source archive can run the optional source modes of Supplementary Materials 2 and 3 with `--source-archive <source-archive-root>`. The source identifiers in the manifests are paths relative to the root of that archive.
 
 ## What is not included
 

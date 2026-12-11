@@ -1,6 +1,6 @@
 {
   "title": "Preserving Mission Judgements Under Temporal Downsampling in Multi-Aircraft eVTOL Simulation: code and supplementary material",
-  "description": "<p>Code and supplementary material for the manuscript Preserving Mission Judgements Under Temporal Downsampling in Multi-Aircraft eVTOL Simulation by Mete Cantekin and İbrahim Furkan İnce. The release contains the seven supplementary files of the manuscript, byte-identical to the submitted versions, the TeSSLa and RTLola mission specifications and English reader guides.</p><p>The supplementary files hold selected mission-record extracts from archived LIMULUS simulation worlds, standard-library Python verifiers, per-case results, audit summaries and the executable monitor specifications used for the cross-implementation replay of 128 evidence views of four archived worlds.</p><p>The full simulator implementation, policy checkpoints and complete raw flight archives are not part of this release and remain in the authors' project archive. The included checks therefore verify the supplied records and their internal relationships and do not rerun the flight dynamics.</p>",
+  "description": "<p>Code and supplementary material for the manuscript Preserving Mission Judgements Under Temporal Downsampling in Multi-Aircraft eVTOL Simulation by Mete Cantekin and İbrahim Furkan İnce. The release contains the seven supplementary files of the manuscript, byte-identical to the versions submitted with manuscript revision R12, the TeSSLa and RTLola mission specifications and English reader guides.</p><p>The supplementary files hold selected mission-record extracts from archived LIMULUS simulation worlds, standard-library Python verifiers, per-case results, audit summaries and the executable monitor specifications used for the cross-implementation replay of 128 evidence views of four archived worlds.</p><p>The full simulator implementation, policy checkpoints and complete raw flight archives are not part of this release and remain in the authors' project archive. The included checks therefore verify the supplied records and their internal relationships and do not rerun the flight dynamics.</p><p>Version 1.0.1 replaces internal project paths in Supplementary Materials 1, 2, 3 and 5 with identifiers relative to the original source archive and supplies English documentation for Supplementary Material 1. The mission records, results and verdicts are unchanged. See CHANGELOG.md.</p>",
   "creators": [
     {
       "name": "Cantekin, Mete",
@@ -17,7 +17,7 @@
   "license": "MIT",
   "access_right": "open",
   "language": "eng",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "keywords": [
     "eVTOL",
     "runtime verification",

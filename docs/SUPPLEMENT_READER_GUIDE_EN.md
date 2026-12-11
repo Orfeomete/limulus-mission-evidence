@@ -1,6 +1,6 @@
 # English reader guide to the D supplementary files
 
-Supplementary Materials 1–3 are the original three research archives. Supplementary Material 4 is an additional CSV table. This guide supplies English instructions because legacy Turkish documentation in Supplementary Material 1 contains character-encoding damage. It does not replace or alter any data, verifier, manifest, source digest or result.
+Supplementary Materials 1–3 are the original three research archives. Supplementary Material 4 is an additional CSV table. This guide supplies English instructions for the first four supplementary files. It does not replace or alter any data, verifier, manifest, source digest or result.
 
 Use Python 3.11 or later. The portable checks below require only the Python standard library. They do not execute the aircraft simulator, load a policy or require NumPy or Torch.
 
@@ -29,22 +29,22 @@ Supplementary Material 2 retains 427 matching complete-row fingerprints after om
 Supplementary Material 3 contains summaries for eight nominal and eight closure development worlds, their original RESULT/COMMIT digests and the bank-acceptance digest. It records fixed network weights, zero optimizer steps and 21 guidance-assisted decisions. It is not a held-out bank or evidence of PPO gain. When authorised access to the original archive is available, its digests can be checked with:
 
 ```text
-python -B bank/verify_bank16.py --cowork <path-to-original-_COWORK>
+python -B bank/verify_bank16.py --source-archive <source-archive-root>
 ```
 
-The optional D70 original-source comparison is:
+The source identifiers in the manifests are paths relative to the root of the original source archive. The optional D70 original-source comparison is:
 
 ```text
-python -B delta/verify_paired_d70.py --base base --project-root <authorised-project-root>
+python -B delta/verify_paired_d70.py --base base --source-archive <source-archive-root>
 ```
 
 Archive SHA-256 identities:
 
 | Material | Archive | SHA-256 |
 |---|---|---|
-| 1 | `D_monitor_portable_20261128.zip` | `70793cd342b4f02a684d12aaf4a7c598b6bd26755c407b21218650a0c9bec67f` |
-| 2 | `D70_paired_evidence_delta_20261128.zip` | `868f171f300eded39f4bb9be1fba0d2b222a8b51568e75149fbd9c04309c492b` |
-| 3 | `D_unified_bank16_summary.zip` | `1682ef232a32bbb0cf006ead0cef3e0e0a6847931a5585e51453e752e2ba1dad` |
+| 1 | `D_monitor_portable_20261128.zip` | `c59f2216c3da2bcdbdb575a651290004771a04fe73c78ab570a9f0e9e7b250e6` |
+| 2 | `D70_paired_evidence_delta_20261128.zip` | `59fc75d0ebe35aaaccbe23e9d93918b7de54819790ef1c092fd20f7bb9cc4400` |
+| 3 | `D_unified_bank16_summary.zip` | `91de703836a204cbd132148673f1b8311f8d414352033e1301d7825be115c5d2` |
 
 These checks do not reconstruct missing intermediate states, establish continuous-time aircraft safety or protect against coordinated malicious replacement of both data and declared hashes. The complete simulator, weights and raw project archive are not included.
 
