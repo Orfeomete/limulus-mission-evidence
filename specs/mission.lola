@@ -1,0 +1,25 @@
+input reset: Int64
+input distance_um: Int64
+input rise_uk: Int64
+input failures: Int64
+input landings: Int64
+input source_coverage: Int64
+input case_id: Int64
+
+output separation_violation: Bool := if reset == 1 then false else separation_violation.offset(by: -1).defaults(to: false) || distance_um < 25000000
+output thermal_violation: Bool := if reset == 1 then false else thermal_violation.offset(by: -1).defaults(to: false) || rise_uk > 25000000
+output physical_terminal: Bool := if reset == 1 then false else physical_terminal.offset(by: -1).defaults(to: false) || failures > 0
+
+output separation: Int64 := if separation_violation then 2 else if source_coverage == 1 then 1 else 0
+output thermal: Int64 := if thermal_violation then 2 else if source_coverage == 1 then 1 else 0
+output joint: Int64 := if separation_violation || thermal_violation || physical_terminal then 2 else if source_coverage == 1 && landings == 4 then 1 else 0
+
+trigger case_id > 0 && separation == 0 "SEP_UNDECIDABLE"
+trigger case_id > 0 && separation == 1 "SEP_PASS"
+trigger case_id > 0 && separation == 2 "SEP_VIOLATED"
+trigger case_id > 0 && thermal == 0 "HEAT_UNDECIDABLE"
+trigger case_id > 0 && thermal == 1 "HEAT_PASS"
+trigger case_id > 0 && thermal == 2 "HEAT_VIOLATED"
+trigger case_id > 0 && joint == 0 "JOINT_UNDECIDABLE"
+trigger case_id > 0 && joint == 1 "JOINT_SAFE"
+trigger case_id > 0 && joint == 2 "JOINT_UNSAFE"

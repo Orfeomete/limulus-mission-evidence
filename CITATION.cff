@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "Preserving Mission Judgements Under Temporal Downsampling in Multi-Aircraft eVTOL Simulation: code and supplementary material"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/Orfeomete/limulus-mission-evidence"
+authors:
+  - family-names: Cantekin
+    given-names: Mete
+    orcid: "https://orcid.org/0009-0001-6990-6340"
+    affiliation: "Istanbul Beykent University; Istanbul Nişantaşı University"
+  - family-names: İnce
+    given-names: İbrahim Furkan
+    orcid: "https://orcid.org/0000-0003-1570-875X"
+    affiliation: "Istanbul Beykent University"
+keywords:
+  - eVTOL
+  - runtime verification
+  - stream monitoring
+  - TeSSLa
+  - RTLola
+  - temporal downsampling
+  - simulation records

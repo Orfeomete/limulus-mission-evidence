@@ -1,0 +1,24 @@
+in reset: Events[Int]
+in distance_um: Events[Int]
+in rise_uk: Events[Int]
+in failures: Events[Int]
+in landings: Events[Int]
+in source_coverage: Events[Int]
+in case_id: Events[Int]
+
+def separation_violation := fold(distance_um, false,
+  (seen: Bool, value: Int) => if value < 0 then false else seen || value < 25000000)
+def thermal_violation := fold(rise_uk, false,
+  (seen: Bool, value: Int) => if value == -1000000000 then false else seen || value > 25000000)
+def physical_terminal := fold(failures, false,
+  (seen: Bool, value: Int) => if value < 0 then false else seen || value > 0)
+
+def separation := if separation_violation then 2 else if source_coverage == 1 then 1 else 0
+def thermal := if thermal_violation then 2 else if source_coverage == 1 then 1 else 0
+def joint := if separation_violation || thermal_violation || physical_terminal then 2
+             else if source_coverage == 1 && landings == 4 then 1 else 0
+
+out case_id
+out separation
+out thermal
+out joint
